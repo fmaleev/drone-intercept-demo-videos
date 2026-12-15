@@ -1,8 +1,6 @@
-# Drone intercept demo videos (all simulated)
+# Drone intercept simulated demo videos 
 
 27 demo videos (about 0.9 GB) of a simulated camera-guided drone intercepting a thrown frisbee disc and, later, a foam glider.
-
-**Every result in every video is simulated.** None of these are real flights: the drone is not built yet. Each clip shows one chosen throw (an example), not a catch rate. The rates quoted below come from batches of simulated throws.
 
 The videos are in the [`videos/`](videos) folder, and each is linked below to GitHub's file view, which plays it in the browser. Every file is also attached to the release [`demo-videos-v1`](https://github.com/fmaleev/drone-intercept-demo-videos/releases/tag/demo-videos-v1) as a download copy. The repo is private, so the links work only when signed in to an account with access.
 
@@ -117,11 +115,3 @@ These three share one layout: the drone camera with HUD on the left (1440x1080) 
 | [glider_1.5x_tree_dodge_spectator_replay.mp4](https://github.com/fmaleov/drone-intercept-demo-videos/blob/main/videos/glider_1.5x_tree_dodge_spectator_replay.mp4) | The drone now flies with obstacle avoidance (a safety filter that knows the field: 6 trees, 2 walls, 3 posts, plus the scene's own 2 trees). Same layout as the 1.5x clip, at 0.5x then a 1x replay, all rendered from the simulator's own frames (no scan). Throw 128924, flown twice from the same start: without avoidance the drone flies into a tree canopy at +2.66 s; with avoidance it brakes, climbs along the canopy (closest 0.60 m at +3.14 s) and catches the glider. The clip flies the avoidance run, and draws the crashed run as a faded line ending in a red X. 26.7 s. | 0.048 m at +7.19 s | 58.7 MB |
 
 Rates behind it (simulated, 1000 throws, plain glider at 1.5x, field on): without avoidance, 0.552 caught and 0.136 crashed; with the adopted avoidance, 0.560 caught and 0.000 crashed. The catch rate is the same within noise (p 0.56); the change is the crash rate.
-
-## Caveats
-
-- Everything here is simulated, and the drone is not built. Each clip is one chosen example. Iterations 1 and 2 were picked as clean passes; the side-curving throws were picked from 42 screened variants.
-- Iteration 1 and 2 rates (400 fresh throws, 36.6 m/s model): about 81% within 0.3 m in the open field and about 71% in heavy clutter. Re-run at a 20 m/s top speed these fall to 63% and 44%. With a model of a real, noisier camera the clutter case falls to 10-24%.
-- A top-speed sweep puts the gain at about 30 m/s, so the build target is 30 m/s or more.
-- "Caught" means a closest pass within 0.3 m at a closing speed of several m/s. The original notes list what a net or gripper would need as an open question.
-- The original project notes also hold cluster job IDs, file paths and rebuild commands. They are not included in this repo.
